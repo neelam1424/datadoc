@@ -10,6 +10,7 @@ Local development is unchanged: run the two APIs and ``npm run dev`` separately.
     uvicorn deploy_app:app --host 0.0.0.0 --port $PORT
 """
 
+import logging
 import os
 from contextlib import AsyncExitStack
 from pathlib import Path
@@ -18,8 +19,10 @@ from starlette.exceptions import HTTPException
 from starlette.staticfiles import StaticFiles
 
 from dashboard.main import app as dashboard_app
+from demo_lab import db as demo_db
 from demo_lab.main import app as demo_app
 
+logger = logging.getLogger("deploy_app")
 FRONTEND_DIST = Path(os.environ.get("FRONTEND_DIST", Path(__file__).resolve().parents[1] / "frontend" / "dist"))
 DASHBOARD_PATHS = ("/api", "/docs", "/redoc", "/openapi.json")
 
@@ -57,11 +60,16 @@ async def _lifespan(receive, send):
     await receive()  # lifespan.startup
     async with AsyncExitStack() as stack:
         try:
-            for sub in (dashboard_app, demo_app):
-                await stack.enter_async_context(sub.router.lifespan_context(sub))
-        except Exception as exc:  # e.g. database unreachable
+            await stack.enter_async_context(dashboard_app.router.lifespan_context(dashboard_app))
+        except Exception as exc:  # main database unreachable: nothing can work
             await send({"type": "lifespan.startup.failed", "message": repr(exc)})
             return
+        try:
+            await stack.enter_async_context(demo_app.router.lifespan_context(demo_app))
+        except Exception as exc:
+            # Keep the dashboard up; Demo Lab requests return 503 until datadoc_demo exists.
+            logger.warning("Demo Lab disabled at startup: %r", exc)
+            demo_db.close_pools()
         await send({"type": "lifespan.startup.complete"})
         await receive()  # lifespan.shutdown
     await send({"type": "lifespan.shutdown.complete"})
