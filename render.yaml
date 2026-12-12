@@ -1,0 +1,22 @@
+# Render Blueprint: one free PostgreSQL + one free Docker web service.
+# Render dashboard -> New -> Blueprint -> pick this repository.
+databases:
+  - name: datadoc-db
+    plan: free
+    databaseName: datadoc
+
+services:
+  - type: web
+    name: datadoc
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: datadoc-db
+          property: connectionString
+      - key: AI_PROVIDER
+        value: demo
