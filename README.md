@@ -69,5 +69,12 @@ cd backend && .venv/bin/python -m pytest tests_demo -q           # 27 Demo Lab t
 cd frontend && npm test                                          # 28 tests
 ```
 
+## Deployment (Render)
+Live: https://datadoc-ylo1.onrender.com (free tier: the first visit after ~15 idle minutes takes up to a minute to wake up).
+
+- `Dockerfile` builds one container: the React build plus both APIs, served by `backend/deploy_app.py` on one URL.
+- `render.yaml` is a Render Blueprint: one free PostgreSQL (`datadoc-db`) and one free Docker web service, with `AI_PROVIDER=demo`.
+- Data was copied with `pg_dump`/`pg_restore` (`--no-owner --no-acl`); `datadoc_demo` is created from `datadoc_demo_baseline`, as locally.
+
 ## Safety guarantees
 The dashboard executes only parameterised `SELECT` statements and four verified STABLE functions, on sessions forced to `default_transaction_read_only=on`. The AI has no tools and cannot run SQL. No dashboard workflow modifies PostgreSQL; this was verified with `pg_stat_user_tables` write counters.
