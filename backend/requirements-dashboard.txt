@@ -1,0 +1,6 @@
+# Additional dependencies for the read-only dashboard API (backend/dashboard).
+# Install on top of requirements.txt:
+#   pip install -r requirements.txt -r requirements-dashboard.txt
+# anthropic 0.125.0 is the newest release that supports Python 3.9 (this venv).
+anthropic==0.125.0
+reportlab==4.4.4

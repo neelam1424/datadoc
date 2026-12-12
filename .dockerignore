@@ -1,0 +1,22 @@
+# Only what the Dockerfile copies is needed; keep secrets, data and local envs out.
+**/.git
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/.venv
+**/venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/dist
+**/*.tsbuildinfo
+**/.DS_Store
+.vscode/
+data/
+demo/
+database/
+pipelines/
+backend/tests_dashboard/
+backend/tests_demo/
+*.log

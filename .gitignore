@@ -1,0 +1,72 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Docker
+docker-compose.override.yml
+compose.override.yaml
+.docker/
+docker-data/
+
+# PostgreSQL
+pgdata/
+postgres_data/
+datadoc_pgdata/
+backups/
+*.dump
+*.sql.gz
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Node.js
+node_modules/
+dist/
+build/
+.next/
+
+# Logs
+logs/
+*.log
+
+# IDE and editors
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Temporary files
+*.tmp
+*.swp
+.cache/
+
+
+backend/.env
+backend/.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Raw Olist CSVs (large; download from Kaggle)
+data/raw/
+*.tsbuildinfo
